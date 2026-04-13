@@ -81,7 +81,7 @@ async function listenWithRetry(startPort: number): Promise<number> {
   throw new Error(`All ports ${startPort}-${startPort + maxAttempts - 1} in use`)
 }
 
-const basePort = parseInt(process.env.PORT || '3457')
+const basePort = parseInt(process.env.PORT || '3455')
 
 try {
   const actualPort = await listenWithRetry(basePort)
