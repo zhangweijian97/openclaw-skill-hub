@@ -24,7 +24,7 @@ Adapted from [Claude Skill Hub](https://github.com/Backtthefuture/claude-skill-h
 ## Installation
 
 ```bash
-git clone https://github.com/zhangweijian97/openclaw-skill-hub.git
+git clone https://github.com/zhangweijian97/skillmanager-openclaw.git
 cd openclaw-skill-hub
 npm install
 ```
