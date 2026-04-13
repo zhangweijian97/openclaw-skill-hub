@@ -1,104 +1,92 @@
 # OpenClaw Skill Hub
 
-> Visualize and manage all your OpenClaw Agent Skills
+> OpenClaw Agent Skills 可视化管理器
 
-A local Web UI tool for scanning, viewing, and editing OpenClaw Agent Skills. Adapted from [Claude Skill Hub](https://github.com/Backtthefuture/claude-skill-hub) by @Backtthefuture.
+[English](./README.en.md) | **中文**
 
-## Features
+通过本地 Web UI 扫描、浏览、编辑和管理你机器上所有 OpenClaw Agent Skills。
 
-- 🔍 **Scan Discovery** - Automatically scan all skill directories (built-in, extensions, workspace)
-- 📊 **Aggregate Display** - Web UI with sidebar, card grid, dashboard
-- ✏️ **Visual Editing** - View and edit SKILL.md in-browser
-- 📦 **Version History** - Auto-snapshot before edits, restore any version
-- 🗑️ **Trash/Recycle** - Soft delete with 7-day recovery
-- ✅ **Batch Operations** - Multi-select and bulk delete
-- ⚠️ **Conflict Detection** - Find same-name skills across sources
-- 🔎 **Search & Filter** - By name, description, source
-- 🎨 **Theme Toggle** - Dark/Light mode with full theme support
-- 📐 **Grouping** - By source or flat view
+适配自 [Claude Skill Hub](https://github.com/Backtthefuture/claude-skill-hub)，作者 [@Backtthefuture](https://github.com/Backtthefuture)。
 
-## Installation
+## 功能
+
+- 🔍 **扫描发现** — 自动扫描所有 skill 目录（内置、插件、工作区）
+- 📊 **可视化展示** — 侧边栏、卡片网格、仪表盘
+- ✏️ **在线编辑** — 在浏览器中查看和编辑 SKILL.md
+- 📦 **版本历史** — 编辑前自动快照，可恢复任意版本
+- 🗑️ **回收站** — 软删除，7天内可恢复
+- ✅ **批量操作** — 多选批量删除
+- ⚠️ **冲突检测** — 发现同名 skill
+- 🔎 **搜索过滤** — 按名称、描述、来源搜索
+- 🎨 **主题切换** — 日间/夜间模式
+- 📐 **分组展示** — 按来源分组或平铺
+
+## 安装
 
 ```bash
-cd ~/projects/openclaw-skill-hub
+git clone https://github.com/zhangweijian97/openclaw-skill-hub.git
+cd openclaw-skill-hub
 npm install
 ```
 
-## Usage
+## 使用
 
-### Development Mode
+### 开发模式
 
 ```bash
 npm run dev
 ```
 
-This starts both the backend server (on port 3457) and the Vite dev server.
+同时启动后端服务（端口 3457）和 Vite 开发服务器（端口 5175）。
 
-### Production Build
+### 生产模式
 
 ```bash
 npm run build
 npm start
 ```
 
-Or use the CLI command:
+或直接使用 CLI 命令：
 
 ```bash
 openclaw-skill-hub
 ```
 
-The CLI will automatically build on first run if needed.
+CLI 会在首次运行时自动构建前端。
 
-## Skill Directories
+## 扫描目录
 
-OpenClaw Skill Hub scans the following locations:
+OpenClaw Skill Hub 会扫描以下位置：
 
-1. **Built-in Skills**: `~/.local/lib/node_modules/openclaw/skills/`
-2. **Extension Skills**: `~/.openclaw/extensions/*/skills/`
-3. **Workspace Skills**: `~/.openclaw/workspace/skills/`
-4. **Extra Paths**: Set via `SKILL_HUB_EXTRA_PATHS` environment variable (comma or colon separated)
+| 来源 | 路径 |
+|------|------|
+| 内置 Skills | `~/.local/lib/node_modules/openclaw/skills/` |
+| 插件 Skills | `~/.openclaw/extensions/*/skills/` |
+| 工作区 Skills | `~/.openclaw/workspace/skills/` |
+| 自定义路径 | 通过环境变量 `SKILL_HUB_EXTRA_PATHS` 设置（逗号或冒号分隔） |
 
-## API Endpoints
+## API 端点
 
-- `GET /api/scan` - Trigger a full scan
-- `GET /api/skills` - Get all skills (supports `?source=` and `?search=` filters)
-- `GET /api/skills/:id` - Get single skill detail
-- `PUT /api/skills/:id` - Update skill content
-- `GET /api/conflicts` - Get skill name conflicts
-- `GET /api/stats` - Get statistics
-- `GET /api/debug` - Diagnostic information
+| 方法 | 路径 | 说明 |
+|------|------|------|
+| GET | `/api/scan` | 触发全量扫描 |
+| GET | `/api/skills` | 获取所有 skills（支持 `?source=` 和 `?search=` 过滤） |
+| GET | `/api/skills/:id` | 获取单个 skill 详情 |
+| PUT | `/api/skills/:id/content` | 更新 skill 内容 |
+| GET | `/api/conflicts` | 获取同名冲突 |
+| GET | `/api/stats` | 获取统计数据 |
+| GET | `/api/debug` | 诊断信息 |
 
-## Technology Stack
+## 技术栈
 
-- **Backend**: Node.js + Fastify
-- **Frontend**: React + Vite + Tailwind CSS
-- **Language**: TypeScript
+- **后端**：Node.js + Fastify
+- **前端**：React + Vite + Tailwind CSS
+- **语言**：TypeScript
 
-## Credits
+## 致谢
 
-This project is adapted from [Claude Skill Hub](https://github.com/Backtthefuture/claude-skill-hub) by [@Backtthefuture](https://github.com/Backtthefuture).
+本项目适配自 [Claude Skill Hub](https://github.com/Backtthefuture/claude-skill-hub)，作者 [@Backtthefuture](https://github.com/Backtthefuture)。
 
-**Original License**: MIT
-
-## License
+## 许可证
 
 MIT
-
-## Features (Current)
-
-- ✅ Scan discovery (built-in, extension, workspace skills)
-- ✅ Web UI with sidebar, card grid, detail modal
-- ✅ Visual SKILL.md editor with auto-save
-- ✅ Version history & restore
-- ✅ Trash/recycle bin (7-day TTL)
-- ✅ Batch select & delete
-- ✅ Conflict detection (same-name skills)
-- ✅ Dashboard with statistics
-- ✅ Dark/Light theme toggle
-- ✅ Search & filter by source
-- ✅ Group by source or flat view
-
-## Future
-
-- Real-time file watching (WebSocket updates)
-- Skill enable/disable toggle
