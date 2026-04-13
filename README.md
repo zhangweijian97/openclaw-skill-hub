@@ -7,10 +7,15 @@ A local Web UI tool for scanning, viewing, and editing OpenClaw Agent Skills. Ad
 ## Features
 
 - 🔍 **Scan Discovery** - Automatically scan all skill directories (built-in, extensions, workspace)
-- 📊 **Aggregate Display** - Web UI shows all skills categorized by source
-- ✏️ **Visual Editing** - Click to view and edit SKILL.md content
-- 🔎 **Search & Filter** - Filter by source and search by name/description
-- 🏷️ **Source Identification** - Clear labeling of skill origins (built-in/extension/workspace)
+- 📊 **Aggregate Display** - Web UI with sidebar, card grid, dashboard
+- ✏️ **Visual Editing** - View and edit SKILL.md in-browser
+- 📦 **Version History** - Auto-snapshot before edits, restore any version
+- 🗑️ **Trash/Recycle** - Soft delete with 7-day recovery
+- ✅ **Batch Operations** - Multi-select and bulk delete
+- ⚠️ **Conflict Detection** - Find same-name skills across sources
+- 🔎 **Search & Filter** - By name, description, source
+- 🎨 **Theme Toggle** - Dark/Light mode with full theme support
+- 📐 **Grouping** - By source or flat view
 
 ## Installation
 
@@ -79,10 +84,21 @@ This project is adapted from [Claude Skill Hub](https://github.com/Backtthefutur
 
 MIT
 
-## TODO
+## Features (Current)
 
-- GitHub sync (sync skills with GitHub repositories)
-- Version history (track changes to SKILL.md)
-- Trash/recycle bin (soft delete skills)
+- ✅ Scan discovery (built-in, extension, workspace skills)
+- ✅ Web UI with sidebar, card grid, detail modal
+- ✅ Visual SKILL.md editor with auto-save
+- ✅ Version history & restore
+- ✅ Trash/recycle bin (7-day TTL)
+- ✅ Batch select & delete
+- ✅ Conflict detection (same-name skills)
+- ✅ Dashboard with statistics
+- ✅ Dark/Light theme toggle
+- ✅ Search & filter by source
+- ✅ Group by source or flat view
+
+## Future
+
 - Real-time file watching (WebSocket updates)
-- Similarity detection (find duplicate or similar skills)
+- Skill enable/disable toggle
