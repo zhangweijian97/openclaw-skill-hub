@@ -54,6 +54,17 @@ openclaw-skill-hub
 
 CLI 会在首次运行时自动构建前端。
 
+### 停止服务
+
+在终端按 `Ctrl + C` 即可停止。
+
+如果后台运行，可通过端口查找并停止：
+
+```bash
+lsof -i :3457          # 查看占用 3457 端口的进程
+kill <PID>              # 停止对应进程
+```
+
 ## 扫描目录
 
 OpenClaw Skill Hub 会扫描以下位置：

@@ -54,6 +54,17 @@ openclaw-skill-hub
 
 The CLI will auto-build the frontend on first run.
 
+### Stopping the Server
+
+Press `Ctrl + C` in the terminal to stop.
+
+If running in the background, find and kill the process:
+
+```bash
+lsof -i :3457          # Find the process on port 3457
+kill <PID>              # Kill it
+```
+
 ## Scanned Directories
 
 | Source | Path |
